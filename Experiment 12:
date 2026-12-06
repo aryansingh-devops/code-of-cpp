@@ -1,0 +1,47 @@
+
+#include <iostream>
+using namespace std;
+class Shape
+{
+public:
+    virtual void area() = 0;
+};
+class Rectangle : public Shape
+{
+private:
+    int length, breadth;
+
+public:
+    Rectangle(int length, int breadth)
+    {
+        this->length = length;
+        this->breadth = breadth;
+    }
+    void display()
+    {
+        cout << "Length: " << this->length << endl;
+        cout << "Breadth: " << this->breadth << endl;
+    }
+    void area()
+    {
+        cout << "Area of Rectangle: "
+             << length * breadth << endl;
+    }
+};
+
+int main()
+{
+    Rectangle r(10, 5);
+
+    Rectangle *ptr = &r;
+
+    cout << "--- Pointer to Object ---" << endl;
+
+    ptr->display();
+
+    cout << "\n--- Pure Virtual Function ---" << endl;
+
+    ptr->area();
+
+    return 0;
+}
