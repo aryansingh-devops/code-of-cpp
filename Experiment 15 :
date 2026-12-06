@@ -1,0 +1,77 @@
+
+#include <iostream>
+using namespace std;
+void division(int a, int b)
+{
+    try
+    {
+        if (b == 0)
+            throw "Division by zero is not allowed!";
+
+        cout << "Result: " << a / b << endl;
+    }
+    catch (const char *msg)
+    {
+        cout << "Exception: " << msg << endl;
+    }
+}
+void withdraw(int balance, int amount)
+{
+    try
+    {
+        if (amount <= 0)
+            throw 1;
+
+        if (amount > balance)
+            throw 2;
+
+        cout << "Withdrawal Successful!" << endl;
+        cout << "Remaining Balance: "
+             << balance - amount << endl;
+    }
+    catch (int error)
+    {
+        if (error == 1)
+            cout << "Exception: Invalid Amount!" << endl;
+
+        else if (error == 2)
+            cout << "Exception: Insufficient Balance!" << endl;
+    }
+}
+void checkNumber(int num)
+{
+    try
+    {
+        if (num < 0)
+            throw num;
+
+        if (num == 0)
+            throw "Number is Zero!";
+
+        cout << "Number is Positive." << endl;
+    }
+    catch (int x)
+    {
+        cout << "Exception: Negative Number!" << endl;
+    }
+    catch (const char *msg)
+    {
+        cout << "Exception: " << msg << endl;
+    }
+}
+
+int main()
+{
+    cout << "--- Divide by Zero ---" << endl;
+    division(10, 0);
+
+    cout << "\n--- Bank Withdrawal ---" << endl;
+    withdraw(5000, 6000);
+
+    cout << "\n--- Multiple Exceptions ---" << endl;
+    checkNumber(-5);
+    checkNumber(0);
+    checkNumber(10);
+
+    return 0;
+}
